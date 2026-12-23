@@ -1,27 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>  
-    <link rel="stylesheet" href="styles.css">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <meta name="description" content="Projeto Login — tela de acesso demonstrativa desenvolvida por Jean Lucca.">
+    <title>Projeto Login</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body> 
-    <!-- Essa div guarda o botão de trocar tema -->
-    <div class="theme">
-        <label class="switch">
-            <input type="checkbox" onclick="switchTheme()"> <!-- Quando o usuário clicar nesse checkbox, execute a função switchTheme() do JavaScript.-->
-            <span class="slider"></span>
-        </label>
-    </div>
-    <div class="login-box">
-        <h1>Entrar</h1>
-        <form>
-            <input type="text" placeholder="E-mail" id="email-input">
-            <input type="password" placeholder="Senha" id="password-input">
-            <button type="submit" id="login-button">Entrar</button>
-        </form>
-    </div>
+<body>
+    <main class="page">
+        <section class="login-card" aria-labelledby="titulo-login">
+            <div class="card-header">
+                <div class="brand" aria-hidden="true">JL</div>
+                <label class="theme-toggle" title="Alternar tema">
+                    <span class="sr-only">Alternar tema</span>
+                    <input type="checkbox" id="theme-input">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div id="login-view">
+                <p class="eyebrow">Projeto Login</p>
+                <h1 id="titulo-login">Bem-vindo de volta</h1>
+                <p class="subtitle">Entre com o acesso demonstrativo cadastrado para testar o projeto.</p>
+
+                <form id="login-form" novalidate>
+                    <label for="email-input">E-mail</label>
+                    <input type="email" id="email-input" name="email" placeholder="voce@exemplo.com" autocomplete="username" required>
+
+                    <label for="password-input">Senha</label>
+                    <div class="password-field">
+                        <input type="password" id="password-input" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                        <button type="button" id="toggle-password" aria-label="Mostrar senha">Mostrar</button>
+                    </div>
+
+                    <p class="message" id="login-message" role="alert" aria-live="polite"></p>
+                    <button type="submit" class="primary-button">Entrar</button>
+                </form>
+
+                <div class="demo-access">
+                    <div>
+                        <strong>Acesso demonstrativo</strong>
+                        <span>jean@projetologin.com</span>
+                        <span>Senha: jean123</span>
+                    </div>
+                    <button type="button" id="fill-demo">Preencher</button>
+                </div>
+            </div>
+
+            <div id="success-view" class="success-view" hidden>
+                <div class="success-icon" aria-hidden="true">✓</div>
+                <p class="eyebrow">Acesso liberado</p>
+                <h2>Parabéns, você logou!</h2>
+                <p>Login realizado com sucesso no Projeto Login.</p>
+                <button type="button" class="primary-button" id="logout-button">Sair</button>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 </html>
